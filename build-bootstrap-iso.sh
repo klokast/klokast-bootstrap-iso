@@ -11,7 +11,9 @@ Usage:
     [--output-dir /path/to/output] \
     [--work-dir /path/to/work]
 
-Build a generic Debian live ISO for the Platform bootstrap.
+Build the generic Debian live ISO that starts a new Klokast box. Run it as root on
+an amd64 Debian machine; README.md lists the packages. The default output
+directory is output/ beside this script.
 
 The ISO does not embed a box name or Tailscale auth key. At boot, the operator
 opens http://kk.local/ or http://klokast.local/ from the DHCP LAN and enrolls
@@ -86,8 +88,7 @@ while [ "$#" -gt 0 ]; do
 done
 
 script_dir="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
-artifact_root="${script_dir}/../artifacts/bootstrap-iso-debian"
-output_dir="${output_dir:-$artifact_root}"
+output_dir="${output_dir:-${script_dir}/output}"
 
 if [ -z "$work_dir" ]; then
   work_dir="$(mktemp -d "${TMPDIR:-/tmp}/klokast-bootstrap.XXXXXX")"
