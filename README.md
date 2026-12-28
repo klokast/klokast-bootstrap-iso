@@ -24,8 +24,11 @@ of the new box.
 ## Build
 
 Use a disposable amd64 machine with Debian 13 (trixie), for example a VPS that
-you delete after the build. The build runs many package scripts as root. Put no
-credential on this machine: the build needs none.
+you delete after the build. `kk vps create` of `klokast-box` makes one with the
+packages below; see
+[disposable machines](https://github.com/klokast/klokast-box/blob/main/klokast-dev/README.md#disposable-machines).
+The build runs many package scripts as root. Put no credential on this machine:
+the build needs none.
 
 ```sh
 apt-get install -y --no-install-recommends ca-certificates curl git golang-go live-build xorriso
